@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #0a1622;
+  color: #efe3c8;
+  font-family: 'Manrope', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #d6a73c;
+  color: #0a1622;
+}
+
+/* Thin custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #0a1622;
+}
+::-webkit-scrollbar-thumb {
+  background: #183347;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2c9b96;
+}
+
+@layer components {
+  /* Pointed Timurid arch (iwan) silhouette applied to image frames */
+  .arch-clip {
+    clip-path: url(#archClip);
+    -webkit-clip-path: url(#archClip);
+  }
+
+  .eyebrow {
+    font-family: 'Manrope', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.28em;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  /* Gilded hairline used as section divider */
+  .rule-gold {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(214, 167, 60, 0.6) 20%,
+      rgba(214, 167, 60, 0.6) 80%,
+      transparent
+    );
+  }
+
+  .link-underline {
+    background-image: linear-gradient(#d6a73c, #d6a73c);
+    background-size: 0% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.35s ease;
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+/* Subtle girih star texture, used as low-opacity background layer */
+.tile-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23D6A73C' stroke-width='1' opacity='0.5'%3E%3Cpath d='M40 6 L48 32 L74 32 L53 48 L61 74 L40 58 L19 74 L27 48 L6 32 L32 32 Z'/%3E%3Ccircle cx='40' cy='40' r='7'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 80px 80px;
+}
+
+/* Skeleton shimmer shown while an image is still loading */
+.img-shimmer {
+  background: linear-gradient(110deg, #0e2130 30%, #1a3850 50%, #0e2130 70%);
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.8s linear infinite;
+}
+@keyframes shimmerSlide {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Slow diagonal drift for the girih texture */
+.tile-texture-drift {
+  animation: girihDrift 80s linear infinite;
+}
+@keyframes girihDrift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 160px 80px;
+  }
+}
+
+/* Pulsing ring around Silk Road map nodes */
+.node-pulse {
+  animation: nodePulse 2.6s ease-out infinite;
+}
+@keyframes nodePulse {
+  0% {
+    transform: rotate(45deg) scale(0.7);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: rotate(45deg) scale(2.4);
+    opacity: 0;
+  }
+}
+
+/* Twinkling stars in the footer night sky */
+.star {
+  animation: twinkle var(--star-dur, 4s) ease-in-out var(--star-delay, 0s) infinite;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Editorial drop cap for city history paragraphs */
+.drop-cap::first-letter {
+  float: left;
+  padding-right: 0.14em;
+  font-size: 3.1em;
+  line-height: 0.78;
+  color: #d6a73c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
